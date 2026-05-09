@@ -1,0 +1,1577 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUMIÈRE — Sacs & Cosmétiques de Luxe</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --noir: #0a0806;
+    --creme: #f5f0e8;
+    --or: #c9a96e;
+    --or-clair: #e8d5a3;
+    --rose: #d4a5a0;
+    --taupe: #8b7355;
+    --blanc: #fdfaf5;
+    --gris: #6b6357;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--blanc);
+    color: var(--noir);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CURSOR */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--or);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.1s ease;
+  }
+  .cursor-ring {
+    width: 36px; height: 36px;
+    border: 1px solid var(--or);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+    transition: transform 0.25s ease, width 0.3s, height 0.3s;
+    transform: translate(-14px, -14px);
+  }
+  body:hover .cursor-ring.hovered {
+    width: 60px; height: 60px;
+    transform: translate(-26px, -26px);
+  }
+
+  /* LOADER */
+  .loader {
+    position: fixed; inset: 0;
+    background: var(--noir);
+    z-index: 9000;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    animation: loaderOut 0.8s ease 2.2s forwards;
+  }
+  .loader-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2rem, 6vw, 5rem);
+    color: var(--or);
+    letter-spacing: 0.4em;
+    animation: fadeInUp 0.8s ease 0.3s both;
+  }
+  .loader-sub {
+    font-size: 0.7rem;
+    color: var(--taupe);
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    margin-top: 0.5rem;
+    animation: fadeInUp 0.8s ease 0.6s both;
+  }
+  .loader-line {
+    width: 0; height: 1px;
+    background: var(--or);
+    margin-top: 2rem;
+    animation: lineGrow 1.2s ease 0.8s forwards;
+  }
+  @keyframes loaderOut {
+    to { opacity: 0; pointer-events: none; transform: translateY(-100%); }
+  }
+  @keyframes lineGrow {
+    to { width: 200px; }
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.5rem 4rem;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(253, 250, 245, 0.92);
+    backdrop-filter: blur(20px);
+    padding: 1rem 4rem;
+    border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--creme);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-logo { color: var(--noir); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(245,240,232,0.8);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.3s;
+  }
+  nav.scrolled .nav-links a { color: var(--gris); }
+  .nav-links a::after {
+    content: '';
+    position: absolute; bottom: -4px; left: 0;
+    width: 0; height: 1px;
+    background: var(--or);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-actions {
+    display: flex; gap: 1.5rem; align-items: center;
+  }
+  .nav-cart {
+    background: var(--or);
+    color: var(--noir);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .nav-cart:hover { background: var(--or-clair); }
+
+  /* HERO */
+  .hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex; align-items: center;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #1a1208 0%, #2d1f0e 40%, #0a0806 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--or) 0, var(--or) 1px,
+      transparent 0, transparent 50%
+    );
+    background-size: 30px 30px;
+  }
+  .hero-glow {
+    position: absolute;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+    top: -10%; right: 10%;
+    animation: glowPulse 4s ease-in-out infinite;
+  }
+  @keyframes glowPulse {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  .hero-content {
+    position: relative; z-index: 2;
+    padding: 0 6rem;
+    max-width: 700px;
+  }
+  .hero-eyebrow {
+    font-size: 0.65rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease 2.8s both;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 8vw, 7rem);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--creme);
+    margin-bottom: 2rem;
+    animation: fadeInUp 0.8s ease 3s both;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--or);
+  }
+  .hero-desc {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.6);
+    max-width: 420px;
+    margin-bottom: 3rem;
+    animation: fadeInUp 0.8s ease 3.2s both;
+  }
+  .hero-ctas {
+    display: flex; gap: 1.5rem; align-items: center;
+    animation: fadeInUp 0.8s ease 3.4s both;
+  }
+  .btn-primary {
+    background: var(--or);
+    color: var(--noir);
+    padding: 1rem 2.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none; cursor: none;
+    transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-primary:hover {
+    background: var(--or-clair);
+    transform: translateY(-2px);
+  }
+  .btn-ghost {
+    color: var(--creme);
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-bottom: 1px solid rgba(245,240,232,0.3);
+    padding-bottom: 3px;
+    transition: all 0.3s;
+  }
+  .btn-ghost:hover { border-color: var(--or); color: var(--or); }
+
+  .hero-scroll {
+    position: absolute; bottom: 3rem; left: 50%;
+    transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+    animation: fadeInUp 0.8s ease 3.6s both;
+  }
+  .hero-scroll span {
+    font-size: 0.6rem;
+    letter-spacing: 0.3em;
+    color: var(--taupe);
+    text-transform: uppercase;
+  }
+  .scroll-line {
+    width: 1px; height: 60px;
+    background: linear-gradient(to bottom, var(--or), transparent);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0% { transform: scaleY(0); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+    51% { transform: scaleY(1); transform-origin: bottom; }
+    100% { transform: scaleY(0); transform-origin: bottom; }
+  }
+
+  .hero-image-side {
+    position: absolute; right: 0; top: 0; bottom: 0;
+    width: 45%;
+    overflow: hidden;
+    animation: fadeInRight 1s ease 3s both;
+  }
+  .hero-image-side::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, #1a1208 0%, transparent 40%);
+    z-index: 1;
+  }
+  .hero-img-placeholder {
+    width: 100%; height: 100%;
+    background: linear-gradient(160deg, #2d1f0e 0%, #1a0f06 50%, #0d0a07 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 8rem;
+    opacity: 0.3;
+  }
+
+  /* MARQUEE */
+  .marquee-section {
+    background: var(--or);
+    padding: 1rem 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-item {
+    font-size: 0.65rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--noir);
+    display: flex; align-items: center; gap: 1.5rem;
+  }
+  .marquee-dot { width: 4px; height: 4px; background: var(--noir); border-radius: 50%; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* SECTION STYLES */
+  section { padding: 8rem 6rem; }
+  .section-eyebrow {
+    font-size: 0.6rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.5rem;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 300;
+    line-height: 1.15;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--taupe); }
+
+  /* CATEGORIES */
+  .categories {
+    background: var(--creme);
+    padding: 8rem 6rem;
+  }
+  .categories-header {
+    display: flex; justify-content: space-between; align-items: flex-end;
+    margin-bottom: 4rem;
+  }
+  .categories-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 400px 280px;
+    gap: 1.5rem;
+  }
+  .cat-card {
+    position: relative; overflow: hidden;
+    cursor: none;
+    background: var(--noir);
+  }
+  .cat-card:first-child {
+    grid-row: 1 / 3;
+  }
+  .cat-bg {
+    position: absolute; inset: 0;
+    transition: transform 0.6s ease;
+  }
+  .cat-card:hover .cat-bg { transform: scale(1.05); }
+  .cat-bg-1 { background: linear-gradient(160deg, #2d1a0a 0%, #1a0d05 100%); }
+  .cat-bg-2 { background: linear-gradient(160deg, #1a1020 0%, #0d0810 100%); }
+  .cat-bg-3 { background: linear-gradient(160deg, #0d1a15 0%, #061008 100%); }
+  .cat-bg-4 { background: linear-gradient(160deg, #1a0d0d 0%, #100505 100%); }
+  .cat-bg-5 { background: linear-gradient(160deg, #1a1508 0%, #100d03 100%); }
+  .cat-emoji {
+    position: absolute; font-size: 5rem;
+    opacity: 0.15; bottom: 1rem; right: 1rem;
+  }
+  .cat-card:first-child .cat-emoji { font-size: 9rem; }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(10,8,6,0.9) 0%, transparent 60%);
+    z-index: 1;
+  }
+  .cat-content {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 2rem;
+    z-index: 2;
+  }
+  .cat-tag {
+    font-size: 0.55rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.5rem;
+  }
+  .cat-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 300;
+    color: var(--creme);
+    margin-bottom: 0.3rem;
+  }
+  .cat-card:first-child .cat-name { font-size: 2.8rem; }
+  .cat-count {
+    font-size: 0.65rem;
+    color: rgba(245,240,232,0.5);
+    letter-spacing: 0.1em;
+  }
+  .cat-arrow {
+    position: absolute; top: 1.5rem; right: 1.5rem; z-index: 2;
+    width: 40px; height: 40px;
+    border: 1px solid rgba(201,169,110,0.3);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--or);
+    font-size: 1rem;
+    transition: all 0.3s;
+    transform: translateY(-10px); opacity: 0;
+  }
+  .cat-card:hover .cat-arrow { transform: translateY(0); opacity: 1; }
+
+  /* FEATURED PRODUCTS */
+  .products { background: var(--blanc); }
+  .products-tabs {
+    display: flex; gap: 0; margin-bottom: 4rem;
+    border-bottom: 1px solid rgba(139,115,85,0.2);
+  }
+  .tab {
+    padding: 0.8rem 2rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gris);
+    cursor: none;
+    border: none; background: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    transition: all 0.3s;
+  }
+  .tab.active { color: var(--noir); border-bottom-color: var(--or); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .product-card {
+    cursor: none;
+  }
+  .product-img {
+    position: relative;
+    aspect-ratio: 3/4;
+    background: var(--creme);
+    overflow: hidden;
+    margin-bottom: 1.2rem;
+  }
+  .product-img-bg {
+    width: 100%; height: 100%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem;
+    transition: transform 0.5s ease;
+  }
+  .product-card:hover .product-img-bg { transform: scale(1.05); }
+  .product-badge {
+    position: absolute; top: 1rem; left: 1rem;
+    background: var(--or);
+    color: var(--noir);
+    font-size: 0.55rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.7rem;
+  }
+  .product-actions {
+    position: absolute; bottom: 1rem; left: 1rem; right: 1rem;
+    display: flex; gap: 0.5rem;
+    transform: translateY(20px); opacity: 0;
+    transition: all 0.3s ease;
+  }
+  .product-card:hover .product-actions { transform: translateY(0); opacity: 1; }
+  .action-btn {
+    flex: 1;
+    background: var(--noir);
+    color: var(--creme);
+    border: none; padding: 0.7rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.6rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .action-btn:hover { background: var(--or); color: var(--noir); }
+  .action-btn.wishlist {
+    flex: 0; padding: 0.7rem 1rem;
+    background: rgba(10,8,6,0.7);
+  }
+  .product-brand {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 0.3rem;
+  }
+  .product-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-weight: 400;
+    color: var(--noir);
+    margin-bottom: 0.5rem;
+  }
+  .product-price {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .price-current {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--noir);
+  }
+  .price-old {
+    font-size: 0.8rem;
+    color: var(--gris);
+    text-decoration: line-through;
+  }
+  .price-discount {
+    font-size: 0.6rem;
+    color: #c0392b;
+    letter-spacing: 0.1em;
+  }
+  .stars { color: var(--or); font-size: 0.7rem; margin-bottom: 0.3rem; }
+
+  /* BANNER */
+  .promo-banner {
+    background: var(--noir);
+    padding: 6rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .promo-content .section-title { color: var(--creme); }
+  .promo-content .section-title em { color: var(--or); }
+  .promo-desc {
+    font-size: 0.85rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.6);
+    margin-bottom: 2.5rem;
+  }
+  .promo-stats {
+    display: flex; gap: 3rem; margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid rgba(201,169,110,0.2);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    color: var(--or);
+    display: block;
+  }
+  .stat-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--taupe);
+  }
+  .promo-visual {
+    position: relative;
+    height: 500px;
+    background: linear-gradient(135deg, #1a0f06 0%, #0d0806 100%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .promo-visual-emoji {
+    font-size: 10rem;
+    opacity: 0.2;
+    animation: floatAnim 3s ease-in-out infinite;
+  }
+  @keyframes floatAnim {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+  .promo-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(201,169,110,0.15);
+  }
+  .promo-circle:nth-child(1) { width: 200px; height: 200px; }
+  .promo-circle:nth-child(2) { width: 350px; height: 350px; }
+  .promo-circle:nth-child(3) { width: 500px; height: 500px; }
+
+  /* COSMETICS SPECIAL */
+  .cosmetics { background: var(--creme); }
+  .cosmetics-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 6rem;
+    align-items: start;
+  }
+  .cosmetics-info { position: sticky; top: 120px; }
+  .cosmetics-list { display: flex; flex-direction: column; gap: 0; }
+  .cosm-item {
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    align-items: center;
+    gap: 2rem;
+    padding: 2rem 0;
+    border-bottom: 1px solid rgba(139,115,85,0.15);
+    cursor: none;
+    transition: all 0.3s;
+  }
+  .cosm-item:hover { padding-left: 1rem; }
+  .cosm-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    color: rgba(139,115,85,0.3);
+  }
+  .cosm-img {
+    width: 80px; height: 80px;
+    background: var(--blanc);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.5rem;
+  }
+  .cosm-details { flex: 1; }
+  .cosm-cat {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 0.3rem;
+  }
+  .cosm-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .cosm-desc-text {
+    font-size: 0.75rem;
+    color: var(--gris);
+    line-height: 1.6;
+  }
+  .cosm-price-col { text-align: right; }
+
+  /* NEWSLETTER */
+  .newsletter {
+    background: linear-gradient(135deg, #1a1208 0%, #0d0a06 100%);
+    text-align: center;
+    padding: 8rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .newsletter::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-conic-gradient(
+      rgba(201,169,110,0.03) 0deg, rgba(201,169,110,0.03) 1deg,
+      transparent 1deg, transparent 90deg
+    );
+  }
+  .newsletter .section-title { color: var(--creme); }
+  .newsletter-form {
+    display: flex; gap: 0; max-width: 500px; margin: 3rem auto 0;
+  }
+  .newsletter-input {
+    flex: 1;
+    background: rgba(245,240,232,0.08);
+    border: 1px solid rgba(201,169,110,0.3);
+    border-right: none;
+    color: var(--creme);
+    padding: 1rem 1.5rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.8rem;
+    outline: none;
+  }
+  .newsletter-input::placeholder { color: rgba(245,240,232,0.3); }
+  .newsletter-btn {
+    background: var(--or);
+    border: none;
+    padding: 1rem 2rem;
+    font-family: 'Jost', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--noir);
+    cursor: none;
+    transition: background 0.3s;
+  }
+  .newsletter-btn:hover { background: var(--or-clair); }
+  .newsletter-perks {
+    display: flex; justify-content: center; gap: 3rem;
+    margin-top: 2rem;
+  }
+  .perk {
+    font-size: 0.65rem;
+    color: var(--taupe);
+    letter-spacing: 0.1em;
+    display: flex; align-items: center; gap: 0.4rem;
+  }
+  .perk::before { content: '✓'; color: var(--or); }
+
+  /* TESTIMONIALS */
+  .testimonials { background: var(--blanc); }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 4rem;
+  }
+  .testimonial-card {
+    padding: 2.5rem;
+    border: 1px solid rgba(139,115,85,0.15);
+    position: relative;
+    transition: all 0.3s;
+  }
+  .testimonial-card:hover {
+    border-color: rgba(201,169,110,0.4);
+    transform: translateY(-4px);
+  }
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 5rem;
+    color: rgba(201,169,110,0.15);
+    position: absolute;
+    top: 1rem; left: 2rem;
+    line-height: 1;
+  }
+  .testimonial-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    font-style: italic;
+    line-height: 1.7;
+    color: var(--gris);
+    margin-bottom: 1.5rem;
+    position: relative; z-index: 1;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .author-avatar {
+    width: 45px; height: 45px;
+    border-radius: 50%;
+    background: var(--creme);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+  }
+  .author-name {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--noir);
+  }
+  .author-location {
+    font-size: 0.65rem;
+    color: var(--taupe);
+  }
+
+  /* BRANDS */
+  .brands {
+    background: var(--creme);
+    padding: 5rem 6rem;
+    text-align: center;
+  }
+  .brands-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 3rem;
+  }
+  .brands-row {
+    display: flex; justify-content: center; align-items: center;
+    gap: 4rem; flex-wrap: wrap;
+  }
+  .brand-item {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem;
+    font-weight: 300;
+    letter-spacing: 0.2em;
+    color: rgba(139,115,85,0.4);
+    text-transform: uppercase;
+    transition: color 0.3s;
+    cursor: none;
+  }
+  .brand-item:hover { color: var(--taupe); }
+
+  /* FOOTER */
+  footer {
+    background: var(--noir);
+    padding: 6rem 6rem 3rem;
+  }
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 4rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(201,169,110,0.1);
+    margin-bottom: 3rem;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 300;
+    letter-spacing: 0.3em;
+    color: var(--or);
+    margin-bottom: 1.5rem;
+  }
+  .footer-desc {
+    font-size: 0.8rem;
+    line-height: 1.9;
+    color: rgba(245,240,232,0.4);
+    max-width: 280px;
+  }
+  .footer-socials {
+    display: flex; gap: 1rem; margin-top: 2rem;
+  }
+  .social-icon {
+    width: 38px; height: 38px;
+    border: 1px solid rgba(201,169,110,0.2);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--taupe);
+    font-size: 0.85rem;
+    transition: all 0.3s;
+    text-decoration: none;
+    cursor: none;
+  }
+  .social-icon:hover { border-color: var(--or); color: var(--or); }
+  .footer-col-title {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 1.5rem;
+  }
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.8rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(245,240,232,0.4);
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+  .footer-links a:hover { color: var(--creme); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.65rem;
+    color: rgba(245,240,232,0.25);
+    letter-spacing: 0.1em;
+  }
+  .footer-payments {
+    display: flex; gap: 0.8rem;
+  }
+  .payment-badge {
+    background: rgba(245,240,232,0.06);
+    border: 1px solid rgba(245,240,232,0.1);
+    padding: 0.3rem 0.7rem;
+    font-size: 0.6rem;
+    color: rgba(245,240,232,0.3);
+    letter-spacing: 0.1em;
+  }
+
+  /* MOBILE MENU */
+  .menu-toggle {
+    display: none;
+    background: none; border: none; cursor: none;
+    flex-direction: column; gap: 5px;
+  }
+  .menu-toggle span {
+    width: 24px; height: 1px;
+    background: var(--creme);
+    transition: all 0.3s;
+  }
+  nav.scrolled .menu-toggle span { background: var(--noir); }
+
+  /* ANIMATIONS */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem;
+    background: var(--noir);
+    color: var(--creme);
+    padding: 1rem 1.5rem;
+    display: flex; align-items: center; gap: 1rem;
+    z-index: 5000;
+    transform: translateY(100px); opacity: 0;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    border-left: 3px solid var(--or);
+  }
+  .toast.show { transform: translateY(0); opacity: 1; }
+  .toast-icon { font-size: 1.2rem; }
+  .toast-text { font-size: 0.75rem; }
+
+  /* RESPONSIVE */
+  @media (max-width: 1024px) {
+    section { padding: 6rem 3rem; }
+    nav { padding: 1.5rem 3rem; }
+    .hero-content { padding: 0 3rem; }
+    .categories-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .cat-card:first-child { grid-row: auto; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 768px) {
+    body { cursor: auto; }
+    .cursor, .cursor-ring { display: none; }
+    nav { padding: 1rem 1.5rem; }
+    nav.scrolled { padding: 0.8rem 1.5rem; }
+    .nav-links { display: none; }
+    .menu-toggle { display: flex; }
+    .hero-content { padding: 0 1.5rem; max-width: 100%; }
+    .hero-image-side { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .categories { padding: 4rem 1.5rem; }
+    .categories-grid { grid-template-columns: 1fr; }
+    .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .promo-banner { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 3rem; }
+    .cosmetics-layout { grid-template-columns: 1fr; }
+    .cosmetics-info { position: static; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-top { grid-template-columns: 1fr; }
+    .newsletter { padding: 4rem 1.5rem; }
+    .newsletter-form { flex-direction: column; }
+    .newsletter-btn { width: 100%; }
+    .newsletter-input { border-right: 1px solid rgba(201,169,110,0.3); border-bottom: none; }
+    .promo-stats { gap: 2rem; }
+    .brands { padding: 3rem 1.5rem; }
+    footer { padding: 4rem 1.5rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-text">LUMIÈRE</div>
+  <div class="loader-sub">Sacs & Cosmétiques de Luxe</div>
+  <div class="loader-line"></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">
+  <span class="toast-icon">✓</span>
+  <span class="toast-text" id="toastText">Ajouté au panier</span>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">LUMIÈRE</a>
+  <ul class="nav-links">
+    <li><a href="#categories">Collections</a></li>
+    <li><a href="#products">Produits</a></li>
+    <li><a href="#cosmetics">Cosmétiques</a></li>
+    <li><a href="#about">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="nav-cart" onclick="showToast('Panier ouvert')">
+      Panier (0)
+    </button>
+    <button class="menu-toggle" id="menuToggle">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Nouvelle Collection 2025</p>
+    <h1 class="hero-title">L'art de la<br><em>Beauté Raffinée</em></h1>
+    <p class="hero-desc">Découvrez notre sélection exclusive de sacs de créateurs et cosmétiques haut de gamme, soigneusement choisis pour la femme contemporaine d'exception.</p>
+    <div class="hero-ctas">
+      <a href="#products" class="btn-primary">Explorer la collection</a>
+      <a href="#categories" class="btn-ghost">Voir les catégories</a>
+    </div>
+  </div>
+  <div class="hero-image-side">
+    <div class="hero-img-placeholder">👜</div>
+  </div>
+  <div class="hero-scroll">
+    <span>Défiler</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span>Livraison Gratuite dès 75 000 FCFA</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Retours Sous 30 Jours</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Produits 100% Authentiques</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Paiement Sécurisé</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Service Client 24/7</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Emballage Cadeau Offert</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Livraison Gratuite dès 75 000 FCFA</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Retours Sous 30 Jours</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Produits 100% Authentiques</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Paiement Sécurisé</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Service Client 24/7</span><span class="marquee-dot"></span></span>
+    <span class="marquee-item"><span>Emballage Cadeau Offert</span><span class="marquee-dot"></span></span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories" id="categories">
+  <div class="categories-header">
+    <div>
+      <p class="section-eyebrow">Nos Univers</p>
+      <h2 class="section-title">Explorez nos<br><em>Collections</em></h2>
+    </div>
+    <a href="#products" class="btn-primary" style="background: transparent; color: var(--noir); border: 1px solid rgba(139,115,85,0.4);">Tout voir</a>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card reveal">
+      <div class="cat-bg cat-bg-1"></div>
+      <div class="cat-emoji">👜</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-content">
+        <p class="cat-tag">Best-sellers</p>
+        <h3 class="cat-name">Sacs de Luxe</h3>
+        <p class="cat-count">142 produits disponibles</p>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-1">
+      <div class="cat-bg cat-bg-2"></div>
+      <div class="cat-emoji">💄</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-content">
+        <p class="cat-tag">Nouveautés</p>
+        <h3 class="cat-name">Maquillage</h3>
+        <p class="cat-count">89 produits disponibles</p>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-2">
+      <div class="cat-bg cat-bg-3"></div>
+      <div class="cat-emoji">✨</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-content">
+        <p class="cat-tag">Soins</p>
+        <h3 class="cat-name">Skincare</h3>
+        <p class="cat-count">67 produits disponibles</p>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-1">
+      <div class="cat-bg cat-bg-4"></div>
+      <div class="cat-emoji">🌹</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-content">
+        <p class="cat-tag">Exclusif</p>
+        <h3 class="cat-name">Parfums</h3>
+        <p class="cat-count">45 produits disponibles</p>
+      </div>
+    </div>
+    <div class="cat-card reveal reveal-delay-2">
+      <div class="cat-bg cat-bg-5"></div>
+      <div class="cat-emoji">💍</div>
+      <div class="cat-overlay"></div>
+      <div class="cat-arrow">→</div>
+      <div class="cat-content">
+        <p class="cat-tag">Collection</p>
+        <h3 class="cat-name">Accessoires</h3>
+        <p class="cat-count">78 produits disponibles</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:0;">
+    <div>
+      <p class="section-eyebrow reveal">Sélection</p>
+      <h2 class="section-title reveal reveal-delay-1">Produits <em>Phares</em></h2>
+    </div>
+  </div>
+  <div class="products-tabs reveal">
+    <button class="tab active" onclick="setTab(this)">Tous</button>
+    <button class="tab" onclick="setTab(this)">Sacs</button>
+    <button class="tab" onclick="setTab(this)">Cosmétiques</button>
+    <button class="tab" onclick="setTab(this)">Parfums</button>
+    <button class="tab" onclick="setTab(this)">Promos</button>
+  </div>
+  <div class="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #f0ebe0;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #e8dcc8, #d4c4a8);">👜</div>
+        <span class="product-badge">Nouveau</span>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Sac Milano ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="product-brand">Maison Élégance</p>
+      <h3 class="product-name">Sac Milano Cuir Pleine Fleur</h3>
+      <div class="product-price">
+        <span class="price-current">185 000 FCFA</span>
+        <span class="price-old">220 000 FCFA</span>
+        <span class="price-discount">-16%</span>
+      </div>
+    </div>
+    <!-- Product 2 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img" style="background: #ede8f5;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #e0d8f0, #c8bce0);">💄</div>
+        <span class="product-badge" style="background: var(--rose);">Exclusif</span>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Rouge à lèvres ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="product-brand">Lumière Beauty</p>
+      <h3 class="product-name">Rouge à Lèvres Velours Nude</h3>
+      <div class="product-price">
+        <span class="price-current">18 500 FCFA</span>
+      </div>
+    </div>
+    <!-- Product 3 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img" style="background: #e8f0e8;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #d0e8d0, #b0d0b0);">✨</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Sérum ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★☆</p>
+      <p class="product-brand">Éclat Skin</p>
+      <h3 class="product-name">Sérum Éclat Vitamine C 30ml</h3>
+      <div class="product-price">
+        <span class="price-current">42 000 FCFA</span>
+        <span class="price-old">55 000 FCFA</span>
+        <span class="price-discount">-24%</span>
+      </div>
+    </div>
+    <!-- Product 4 -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-img" style="background: #f5ede0;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #f0e0c8, #e0c8a8);">🌹</div>
+        <span class="product-badge" style="background: #8b7355;">Limité</span>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Parfum ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="product-brand">Oud & Fleurs</p>
+      <h3 class="product-name">Eau de Parfum Rose Oud 75ml</h3>
+      <div class="product-price">
+        <span class="price-current">95 000 FCFA</span>
+      </div>
+    </div>
+    <!-- Product 5 -->
+    <div class="product-card reveal">
+      <div class="product-img" style="background: #e0e8f5;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #c8d8f0, #a8b8e0);">👝</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Pochette ajoutée au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★☆</p>
+      <p class="product-brand">Nuit d'Abidjan</p>
+      <h3 class="product-name">Pochette Satin Brodée à la Main</h3>
+      <div class="product-price">
+        <span class="price-current">62 000 FCFA</span>
+      </div>
+    </div>
+    <!-- Product 6 -->
+    <div class="product-card reveal reveal-delay-1">
+      <div class="product-img" style="background: #f5e8f0;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #f0d0e0, #e0b0c8);">💅</div>
+        <span class="product-badge" style="background: var(--rose); color: white;">Top vente</span>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Fond de teint ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="product-brand">Lumière Beauty</p>
+      <h3 class="product-name">Fond de Teint Longue Tenue SPF30</h3>
+      <div class="product-price">
+        <span class="price-current">35 000 FCFA</span>
+        <span class="price-old">42 000 FCFA</span>
+        <span class="price-discount">-17%</span>
+      </div>
+    </div>
+    <!-- Product 7 -->
+    <div class="product-card reveal reveal-delay-2">
+      <div class="product-img" style="background: #ede0d8;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #e8c8b8, #d8a888);">🎒</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Sac à dos ajouté au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★☆</p>
+      <p class="product-brand">Urban Luxe</p>
+      <h3 class="product-name">Sac à Dos Cuir Caramel Business</h3>
+      <div class="product-price">
+        <span class="price-current">128 000 FCFA</span>
+      </div>
+    </div>
+    <!-- Product 8 -->
+    <div class="product-card reveal reveal-delay-3">
+      <div class="product-img" style="background: #e8f0e8;">
+        <div class="product-img-bg" style="background: linear-gradient(135deg, #c8e8c8, #a8c8a8);">🧴</div>
+        <div class="product-actions">
+          <button class="action-btn" onclick="showToast('Crème ajoutée au panier')">Ajouter au panier</button>
+          <button class="action-btn wishlist" onclick="showToast('Ajouté aux favoris ♥')">♥</button>
+        </div>
+      </div>
+      <p class="stars">★★★★★</p>
+      <p class="product-brand">Éclat Skin</p>
+      <h3 class="product-name">Crème Hydratante Anti-Âge Karité</h3>
+      <div class="product-price">
+        <span class="price-current">28 000 FCFA</span>
+        <span class="price-old">38 000 FCFA</span>
+        <span class="price-discount">-26%</span>
+      </div>
+    </div>
+  </div>
+  <div style="text-align:center; margin-top: 4rem;" class="reveal">
+    <a href="#" class="btn-primary" onclick="showToast('Chargement de plus de produits...')">Voir tous les produits</a>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-banner" id="about">
+  <div class="promo-content reveal">
+    <p class="section-eyebrow" style="color: var(--or);">Notre Engagement</p>
+    <h2 class="section-title" style="color: var(--creme);">L'excellence au<br><em>cœur de tout</em></h2>
+    <p class="promo-desc">Chez LUMIÈRE, chaque produit est sélectionné avec passion et rigueur. Nous collaborons exclusivement avec des maisons de luxe et artisans reconnus pour vous offrir ce qu'il y a de meilleur. Basés à Abidjan, nous livrons partout en Côte d'Ivoire et en Afrique de l'Ouest.</p>
+    <a href="#products" class="btn-primary">Découvrir la boutique</a>
+    <div class="promo-stats">
+      <div>
+        <span class="stat-num">12K+</span>
+        <span class="stat-label">Clientes Satisfaites</span>
+      </div>
+      <div>
+        <span class="stat-num">500+</span>
+        <span class="stat-label">Références Uniques</span>
+      </div>
+      <div>
+        <span class="stat-num">7</span>
+        <span class="stat-label">Années d'Excellence</span>
+      </div>
+    </div>
+  </div>
+  <div class="promo-visual reveal reveal-delay-2">
+    <div class="promo-circle"></div>
+    <div class="promo-circle"></div>
+    <div class="promo-circle"></div>
+    <div class="promo-visual-emoji">✨</div>
+  </div>
+</section>
+
+<!-- COSMETICS -->
+<section class="cosmetics" id="cosmetics">
+  <div class="cosmetics-layout">
+    <div class="cosmetics-info reveal">
+      <p class="section-eyebrow">Rituel Beauté</p>
+      <h2 class="section-title">Nos soins<br><em>signature</em></h2>
+      <p style="font-size:0.85rem; line-height:1.9; color:var(--gris); margin: 1.5rem 0 2rem;">Des formules élaborées pour sublimer la beauté naturelle des femmes africaines. Chaque produit est testé dermatologiquement et adapté aux peaux mélanisées.</p>
+      <a href="#products" class="btn-primary">Voir tous les soins</a>
+    </div>
+    <div class="cosmetics-list">
+      <div class="cosm-item reveal">
+        <div class="cosm-img">💧</div>
+        <div class="cosm-details">
+          <p class="cosm-cat">Hydratation</p>
+          <h4 class="cosm-name">Sérum Éclat Nuit Intense</h4>
+          <p class="cosm-desc-text">Formule à base d'acide hyaluronique et d'huile de baobab pour une peau lumineuse au réveil.</p>
+        </div>
+        <div class="cosm-price-col">
+          <div class="product-price" style="justify-content:flex-end; margin-bottom:0.5rem;">
+            <span class="price-current">52 000 FCFA</span>
+          </div>
+          <button class="action-btn" style="font-size:0.6rem; padding:0.5rem 1rem;" onclick="showToast('Sérum Nuit ajouté au panier')">+ Panier</button>
+        </div>
+      </div>
+      <div class="cosm-item reveal reveal-delay-1">
+        <div class="cosm-img">🧴</div>
+        <div class="cosm-details">
+          <p class="cosm-cat">Anti-âge</p>
+          <h4 class="cosm-name">Crème Reine du Karité SPF50</h4>
+          <p class="cosm-desc-text">Protection solaire et soin hydratant tout-en-un, idéal pour le climat tropical.</p>
+        </div>
+        <div class="cosm-price-col">
+          <div class="product-price" style="justify-content:flex-end; margin-bottom:0.5rem;">
+            <span class="price-current">38 000 FCFA</span>
+          </div>
+          <button class="action-btn" style="font-size:0.6rem; padding:0.5rem 1rem;" onclick="showToast('Crème Karité ajoutée au panier')">+ Panier</button>
+        </div>
+      </div>
+      <div class="cosm-item reveal reveal-delay-2">
+        <div class="cosm-img">💄</div>
+        <div class="cosm-details">
+          <p class="cosm-cat">Maquillage</p>
+          <h4 class="cosm-name">Palette Yeux "Harmattan"</h4>
+          <p class="cosm-desc-text">12 teintes dorées et terracotta inspirées des paysages de l'Afrique de l'Ouest.</p>
+        </div>
+        <div class="cosm-price-col">
+          <div class="product-price" style="justify-content:flex-end; margin-bottom:0.5rem;">
+            <span class="price-current">45 000 FCFA</span>
+            <span class="price-old">58 000 FCFA</span>
+          </div>
+          <button class="action-btn" style="font-size:0.6rem; padding:0.5rem 1rem;" onclick="showToast('Palette Harmattan ajoutée au panier')">+ Panier</button>
+        </div>
+      </div>
+      <div class="cosm-item reveal reveal-delay-3">
+        <div class="cosm-img">🌿</div>
+        <div class="cosm-details">
+          <p class="cosm-cat">Naturel & Bio</p>
+          <h4 class="cosm-name">Huile Corps Hibiscus & Coco</h4>
+          <p class="cosm-desc-text">Mélange 100% naturel d'huiles précieuses pour nourrir et illuminer le corps.</p>
+        </div>
+        <div class="cosm-price-col">
+          <div class="product-price" style="justify-content:flex-end; margin-bottom:0.5rem;">
+            <span class="price-current">22 000 FCFA</span>
+          </div>
+          <button class="action-btn" style="font-size:0.6rem; padding:0.5rem 1rem;" onclick="showToast('Huile corps ajoutée au panier')">+ Panier</button>
+        </div>
+      </div>
+      <div class="cosm-item reveal">
+        <div class="cosm-img">✨</div>
+        <div class="cosm-details">
+          <p class="cosm-cat">Éclat</p>
+          <h4 class="cosm-name">Illuminateur Poudre "Gold Dust"</h4>
+          <p class="cosm-desc-text">Poudre fine dorée pour sublimer les reliefs du visage et des épaules.</p>
+        </div>
+        <div class="cosm-price-col">
+          <div class="product-price" style="justify-content:flex-end; margin-bottom:0.5rem;">
+            <span class="price-current">29 500 FCFA</span>
+          </div>
+          <button class="action-btn" style="font-size:0.6rem; padding:0.5rem 1rem;" onclick="showToast('Illuminateur ajouté au panier')">+ Panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div style="text-align:center;" class="reveal">
+    <p class="section-eyebrow">Témoignages</p>
+    <h2 class="section-title">Elles nous <em>font confiance</em></h2>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <p class="testimonial-text">Un service exceptionnel et des produits absolument magnifiques. Le sac Milano est d'une qualité irréprochable, j'ai reçu des compliments partout.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩🏿</div>
+        <div>
+          <p class="author-name">Aminata Koné</p>
+          <p class="author-location">Abidjan, Plateau</p>
+        </div>
+        <div class="stars" style="margin-left:auto; margin-bottom:0;">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-1">
+      <p class="testimonial-text">Les cosmétiques sont parfaitement adaptés à ma peau. La crème karité a transformé mon teint en seulement deux semaines. Je recommande vivement.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩🏾</div>
+        <div>
+          <p class="author-name">Fatoumata Diallo</p>
+          <p class="author-location">Cocody, Abidjan</p>
+        </div>
+        <div class="stars" style="margin-left:auto; margin-bottom:0;">★★★★★</div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal reveal-delay-2">
+      <p class="testimonial-text">Livraison rapide, emballage luxueux, et les produits sont authentiques. LUMIÈRE est désormais ma boutique de référence pour les cadeaux et pour moi-même.</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">👩🏿</div>
+        <div>
+          <p class="author-name">Rosalie Ouédraogo</p>
+          <p class="author-location">Marcory, Abidjan</p>
+        </div>
+        <div class="stars" style="margin-left:auto; margin-bottom:0;">★★★★★</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<div class="brands reveal">
+  <p class="brands-label">Marques partenaires</p>
+  <div class="brands-row">
+    <span class="brand-item">Dior</span>
+    <span class="brand-item">Chanel</span>
+    <span class="brand-item">Gucci</span>
+    <span class="brand-item">Lancôme</span>
+    <span class="brand-item">Yves Saint Laurent</span>
+    <span class="brand-item">Hermès</span>
+    <span class="brand-item">Charlotte Tilbury</span>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<section class="newsletter" id="contact">
+  <div style="position:relative;z-index:1;">
+    <p class="section-eyebrow reveal">Newsletter</p>
+    <h2 class="section-title reveal" style="color:var(--creme);">Restez dans la<br><em style="color:var(--or);">tendance</em></h2>
+    <p style="font-size:0.8rem; color:rgba(245,240,232,0.5); max-width:400px; margin:0 auto;" class="reveal">Recevez en avant-première nos nouvelles collections, promotions exclusives et conseils beauté.</p>
+    <div class="newsletter-form reveal reveal-delay-1">
+      <input type="email" class="newsletter-input" placeholder="votre@email.com">
+      <button class="newsletter-btn" onclick="showToast('Merci ! Vous êtes maintenant abonnée. 💌')">S'abonner</button>
+    </div>
+    <div class="newsletter-perks reveal reveal-delay-2">
+      <span class="perk">Offre de bienvenue -10%</span>
+      <span class="perk">Accès prioritaire</span>
+      <span class="perk">Sans spam</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT INFO BAND -->
+<div style="background: var(--creme); padding: 3rem 6rem; display:grid; grid-template-columns: repeat(4, 1fr); gap: 2rem;" class="reveal">
+  <div style="text-align:center;">
+    <div style="font-size:1.8rem; margin-bottom:0.8rem;">📍</div>
+    <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:0.5rem;">Boutique</h4>
+    <p style="font-size:0.75rem; color:var(--gris); line-height:1.6;">Rue du Commerce, Plateau<br>Abidjan, Côte d'Ivoire</p>
+  </div>
+  <div style="text-align:center;">
+    <div style="font-size:1.8rem; margin-bottom:0.8rem;">📱</div>
+    <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:0.5rem;">WhatsApp</h4>
+    <p style="font-size:0.75rem; color:var(--gris); line-height:1.6;">+225 07 00 00 00 00<br>Disponible 7j/7</p>
+  </div>
+  <div style="text-align:center;">
+    <div style="font-size:1.8rem; margin-bottom:0.8rem;">⏰</div>
+    <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:0.5rem;">Horaires</h4>
+    <p style="font-size:0.75rem; color:var(--gris); line-height:1.6;">Lun – Sam : 9h – 20h<br>Dim : 11h – 17h</p>
+  </div>
+  <div style="text-align:center;">
+    <div style="font-size:1.8rem; margin-bottom:0.8rem;">✈️</div>
+    <h4 style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; margin-bottom:0.5rem;">Livraison</h4>
+    <p style="font-size:0.75rem; color:var(--gris); line-height:1.6;">Abidjan sous 24h<br>Afrique de l'Ouest sous 5j</p>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">LUMIÈRE</div>
+      <p class="footer-desc">Votre destination de luxe pour les sacs et cosmétiques haut de gamme à Abidjan. L'excellence, la beauté et l'authenticité au service de la femme africaine.</p>
+      <div class="footer-socials">
+        <a href="#" class="social-icon" onclick="showToast('Instagram ouvert')">📸</a>
+        <a href="#" class="social-icon" onclick="showToast('Facebook ouvert')">📘</a>
+        <a href="#" class="social-icon" onclick="showToast('TikTok ouvert')">🎵</a>
+        <a href="#" class="social-icon" onclick="showToast('WhatsApp ouvert')">💬</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Navigation</h4>
+      <ul class="footer-links">
+        <li><a href="#categories">Collections</a></li>
+        <li><a href="#products">Nouveautés</a></li>
+        <li><a href="#cosmetics">Cosmétiques</a></li>
+        <li><a href="#products">Promotions</a></li>
+        <li><a href="#about">Notre histoire</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Service Client</h4>
+      <ul class="footer-links">
+        <li><a href="#">Suivi de commande</a></li>
+        <li><a href="#">Politique de retour</a></li>
+        <li><a href="#">Guide des tailles</a></li>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contactez-nous</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="footer-col-title">Informations</h4>
+      <ul class="footer-links">
+        <li><a href="#">Mentions légales</a></li>
+        <li><a href="#">Confidentialité</a></li>
+        <li><a href="#">CGV</a></li>
+        <li><a href="#">Programme VIP</a></li>
+        <li><a href="#">Carte cadeau</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 LUMIÈRE — Tous droits réservés. Abidjan, Côte d'Ivoire.</p>
+    <div class="footer-payments">
+      <span class="payment-badge">Orange Money</span>
+      <span class="payment-badge">MTN MoMo</span>
+      <span class="payment-badge">Wave</span>
+      <span class="payment-badge">Visa</span>
+      <span class="payment-badge">Mastercard</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate(${e.clientX - 4}px, ${e.clientY - 4}px)`;
+    ring.style.transform = `translate(${e.clientX - 18}px, ${e.clientY - 18}px)`;
+  });
+  document.querySelectorAll('a, button, .cat-card, .product-card, .cosm-item').forEach(el => {
+    el.addEventListener('mouseenter', () => ring.classList.add('hovered'));
+    el.addEventListener('mouseleave', () => ring.classList.remove('hovered'));
+  });
+
+  // NAVBAR SCROLL
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 80);
+  });
+
+  // TOAST
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    document.getElementById('toastText').textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3000);
+  }
+
+  // TABS
+  function setTab(el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  // REVEAL ON SCROLL
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // LOADER
+  setTimeout(() => {
+    document.getElementById('loader').style.display = 'none';
+  }, 3200);
+</script>
+</body>
+</html>
